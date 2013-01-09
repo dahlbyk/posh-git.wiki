@@ -8,7 +8,7 @@ install posh-git by
 * running the following command in PS
 
 (new-object Net.WebClient).DownloadString("http://psget.net/GetPsGet.ps1") | iex
-install-module posh-git
 
+* running install-module posh-git
 * close and reopen PS console
 * check install by running 'Get-PsGetModuleInfo Posh*'
