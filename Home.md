@@ -7,7 +7,7 @@ install posh-git by
 * running Set-ExecutionPolicy RemoteSigned
 * running the following command in PS
 
-(new-object Net.WebClient).DownloadString("http://psget.net/GetPsGet.ps1") | iex
+(new-object Net.WebClient).DownloadString("[http://psget.net/GetPsGet.ps1](http://psget.net/GetPsGet.ps1)") | iex
 
 * running install-module posh-git
 * close and reopen PS console
