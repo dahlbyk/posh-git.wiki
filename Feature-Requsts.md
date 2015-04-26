@@ -9,28 +9,25 @@ In an attempt to update and re-organize; perhaps even rank these requests for en
 #### Ranked in descending order of most discussed (based on comment count)
 (Limited to Top 5 for a manageable scope)
 
-[Create core git commands as PowerShell cmdlets](https://github.com/dahlbyk/posh-git/issues/97)
-
+[Create core git commands as PowerShell cmdlets](https://github.com/dahlbyk/posh-git/issues/97) (24 Comments)
 \#97 opened on Apr 15, 2013 by powercode
 
-24 Comments
 
-[Case sensitivity with file paths Jump In](https://github.com/dahlbyk/posh-git/issues/130)
+[Case sensitivity with file paths Jump In](https://github.com/dahlbyk/posh-git/issues/130) (20 Comments)
 
 \#130 opened on Jan 11, 2014 by nycdotnet
 
-20 Comments
 
-[Long Branches](https://github.com/dahlbyk/posh-git/issues/142)
+[Long Branches](https://github.com/dahlbyk/posh-git/issues/142) (20 Comments)
 
 \#142 opened on Jun 2, 2014 by MHM5000
 
-20 Comments
 
-[Remove remote merged branches command Jump In](https://github.com/dahlbyk/posh-git/issues/79)
+[Remove remote merged branches command Jump In](https://github.com/dahlbyk/posh-git/issues/79) (13 Comments)
+
 \#79 opened on Feb 11, 2013 by Haacked
-13 Comments
 
-[Use LibGit2Sharp](https://github.com/dahlbyk/posh-git/issues/37)
+
+[Use LibGit2Sharp](https://github.com/dahlbyk/posh-git/issues/37) (12 Comments)
+
 \#37 opened on Apr 7, 2012 by dahlbyk
-12 Comments
