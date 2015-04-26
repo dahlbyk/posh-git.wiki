@@ -12,5 +12,7 @@ When installed with the GitHub client, the posh-git module does not get installe
 ** To check the location of your own posh-git module, you can run the following statement from within Git Shell:
 `(Get-Module -Name posh-git).Path`
 
+If you'd like more info on how to load the posh-git module into a non 'Git Shell' PowerShell console, check out this gist: <https://gist.github.com/bcdady/e3ac78cd27e4dcd82699>
+
 Here is an example of how the posh-git module looks, in a PowerShell console
 ![PowerShell posh-git example](http://i.stack.imgur.com/Gw3mJ.png)
