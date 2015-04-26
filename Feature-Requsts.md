@@ -11,30 +11,30 @@ In an attempt to update and re-organize; perhaps even rank these requests for en
 
 [Create core git commands as PowerShell cmdlets](https://github.com/dahlbyk/posh-git/issues/97)
 
-#97 opened on Apr 15, 2013 by powercode
+\#97 opened on Apr 15, 2013 by powercode
 
 24 Comments
 
 [Case sensitivity with file paths Jump In](https://github.com/dahlbyk/posh-git/issues/130)
 
-#130 opened on Jan 11, 2014 by nycdotnet
+\#130 opened on Jan 11, 2014 by nycdotnet
 
 20 Comments
 
 [Long Branches(https://github.com/dahlbyk/posh-git/issues/142)
 
-#142 opened on Jun 2, 2014 by MHM5000
+\#142 opened on Jun 2, 2014 by MHM5000
 
 20 Comments
 
 [Remove remote merged branches command Jump In](https://github.com/dahlbyk/posh-git/issues/79)
 
-#79 opened on Feb 11, 2013 by Haacked
+\#79 opened on Feb 11, 2013 by Haacked
 
 13 Comments
 
 [Use LibGit2Sharp](https://github.com/dahlbyk/posh-git/issues/37)
 
-#37 opened on Apr 7, 2012 by dahlbyk
+\#37 opened on Apr 7, 2012 by dahlbyk
 
 12 Comments
