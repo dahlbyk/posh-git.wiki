@@ -14,7 +14,7 @@ In an attempt to update and re-organize; perhaps even rank these requests for en
 \#97 opened on Apr 15, 2013 by powercode
 
 
-[Case sensitivity with file paths Jump In](https://github.com/dahlbyk/posh-git/issues/130) (20 Comments)
+[Case sensitivity with file paths](https://github.com/dahlbyk/posh-git/issues/130) (20 Comments)
 
 \#130 opened on Jan 11, 2014 by nycdotnet
 
@@ -24,7 +24,7 @@ In an attempt to update and re-organize; perhaps even rank these requests for en
 \#142 opened on Jun 2, 2014 by MHM5000
 
 
-[Remove remote merged branches command Jump In](https://github.com/dahlbyk/posh-git/issues/79) (13 Comments)
+[Remove remote merged branches command](https://github.com/dahlbyk/posh-git/issues/79) (13 Comments)
 
 \#79 opened on Feb 11, 2013 by Haacked
 
