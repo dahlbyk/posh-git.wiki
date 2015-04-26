@@ -10,6 +10,7 @@ In an attempt to update and re-organize; perhaps even rank these requests for en
 (Limited to Top 5 for a manageable scope)
 
 [Create core git commands as PowerShell cmdlets](https://github.com/dahlbyk/posh-git/issues/97) (24 Comments)
+
 \#97 opened on Apr 15, 2013 by powercode
 
 
