@@ -1,11 +1,11 @@
-# Welcome to the posh-git wiki!
+## Welcome to the posh-git wiki
 
-## install posh-git by 
+### How to install posh-git
 
-Installing the GitHub client for Windows:
+#### Install the GitHub client for Windows:
 [GitHub client for Windows](https://windows.github.com/)
 
-The GitHub for Windows setup will create shortcuts to "Git Shell" which is a PowerShell console, with the posh-git module loaded.
+Previously, the posh-git module was provided by NuGet. In more recent packages, the GitHub client for Windows setup includes pos-git, and will install a "Git Shell" which is a PowerShell console with the posh-git module, and some dependencies, loaded.
 
 When installed with the GitHub client, the posh-git module does not get installed to the typical PS Module locations. Instead, it's placed in the user's Local AppData path, with the Gitub client. For example: $env:userprofile\AppData\Local\GitHub\PoshGit_869d4c5159797755bc04749db47b166136e59132\posh-git.psm1
 
