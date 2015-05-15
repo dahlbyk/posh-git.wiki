@@ -18,7 +18,7 @@ In an attempt to update and re-organize; perhaps even rank these requests for en
 
 \#130 opened on Jan 11, 2014 by nycdotnet
 
-Pending [Pull Request \#158 "Implements #130 Case Sensitive Path"](https://github.com/dahlbyk/posh-git/pull/158), submitted by sclarson on Sep 26, 2014
+ - Pending [Pull Request \#158 "Implements #130 Case Sensitive Path"](https://github.com/dahlbyk/posh-git/pull/158), submitted by sclarson on Sep 26, 2014
 
 [Long Branches](https://github.com/dahlbyk/posh-git/issues/142) (20 Comments)
 
