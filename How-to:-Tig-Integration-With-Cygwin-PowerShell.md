@@ -14,7 +14,6 @@ https://github.com/jonas/tig/blob/master/INSTALL.adoc
 An example is below that will probably work on most machines using a standard Tig compile and install through Cygwin.
 I have placed it at ~\Documents\WindowsPowerShell\Modules\Tig\tig.psm1
 
-`
     function tig() {
         if(-Not ($env:PATH.Contains("C:\cygwin64\bin"))) {
             echo 'cygwin not in path, appending environment variable'
@@ -22,7 +21,7 @@ I have placed it at ~\Documents\WindowsPowerShell\Modules\Tig\tig.psm1
         }
         iex -c 'C:\cygwin64\bin\bash.exe -c "source ~/.bashrc; /usr/local/bin/tig"';    
     }
-`
+
 
 # Conclusion
 The above steps will allow you to launch a bash cygwin shell from PowerShell command line using the tig command and use the Tig tool.  Once you quit the tool you will be returned to your PowerShell session.
