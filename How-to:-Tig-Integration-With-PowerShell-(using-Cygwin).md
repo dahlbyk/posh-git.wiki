@@ -1,5 +1,5 @@
 # Purpose
-To allow you to use the very powerful Tig Git repository browser (it also has other functions such as blame tools etc...) from your PowerShell session so that you can use Posh-Git and Tig together from a PowerShell session.
+To allow Posh-Git users to use the very powerful Tig Git repository browser (it also has other functions such as blame tools etc...) from your PowerShell session so that you can use Posh-Git and Tig together from a PowerShell session.
 
 # Install Cygwin
 First step is to install default Cygwin if you don't already have it.
