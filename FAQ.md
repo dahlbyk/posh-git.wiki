@@ -13,8 +13,8 @@ NOTE: In posh-git version 0.7.0 and higher, you will not need to define your own
 NOTE: In posh-git version 0.7.0 and higher, you will be able to override two `$GitPromptSettings` to cause your prompt to span two lines.  Put the following two lines in your PowerShell profile **after** the `Import-Module posh-git` command as shown below.  
 ```powershell
 Import-Module posh-git
-$GitPromptSettings.PromptSuffix = "`nPS> "
-$GitPromptSettings.PromptDebugSuffix = "`n[DBG]: PS>>"
+$GitPromptSettings.PromptSuffix = '`nPS$(''>'' * ($nestedPromptLevel + 1)) ' 
+$GitPromptSettings.PromptDebugSuffix = '`n[DBG]: PS$(''>'' * ($nestedPromptLevel + 1)) ' 
 ```
 Will result in a prompt of:
 ```
