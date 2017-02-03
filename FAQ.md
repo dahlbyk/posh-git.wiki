@@ -16,9 +16,9 @@ Import-Module posh-git
 $GitPromptSettings.PromptSuffix = '`nPS$(''>'' * ($nestedPromptLevel + 1)) ' 
 $GitPromptSettings.PromptDebugSuffix = '`n[DBG]: PS$(''>'' * ($nestedPromptLevel + 1)) ' 
 ```
-Will result in a prompt of:
+Will result in a prompt like:
 ```
-~\GitHub\posh-git [master ≡]
+C:\Users\Keith\GitHub\posh-git [master ≡]
 PS>
 ```
 
