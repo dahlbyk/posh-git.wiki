@@ -1,16 +1,16 @@
 **Q. I've installed posh-git and I don't see any differences in my prompt, now what?**
 
-**A.** posh-git is a PowerShell module and while many PowerShell modules will be automatically imported when you invoke a command from that module, normal usage of posh-git doesn't require that you invoke any of its commands.  In order to enable posh-git's command & branch name tab expansion, you will need to import the posh-git module.  And in order to see Git status summary information in your prompt, you will need to define a prompt function in your PowerShell profile. For instructions on how to do this, please read the [Using posh-git](https://github.com/dahlbyk/posh-git/blob/master/README.md#using-posh-git) section of the README file.  
+**A.** posh-git is a PowerShell module and while many PowerShell modules will be automatically imported when you invoke a command from that module, normal usage of posh-git doesn't require that you invoke any of its commands.  In order to enable posh-git's command & branch name tab expansion, you will need to import the posh-git module.  And in order to see Git status summary information in your prompt, you will need to define a prompt function in your PowerShell profile. For instructions on how to do this, please read the [Customizing your PowerShell Prompt](https://github.com/dahlbyk/posh-git/wiki/Customizing-Your-PowerShell-Prompt) wiki page.  
 
-NOTE: In posh-git version 0.7.0 and higher, you will not need to define your own prompt function.  Importing posh-git will define a prompt function that displays Git summary status info unless you have already defined a prompt function that you prefer. The `Using posh-git` section of the README shows several different styles of prompt functions that you can define in your PowerShell profile.
+NOTE: In posh-git version `0.7.0` and higher, you will not need to define your own prompt function.  Importing posh-git will define a prompt function that displays Git summary status info unless you have already defined a prompt function that you prefer. The wiki topic [Customizing your PowerShell Prompt](https://github.com/dahlbyk/posh-git/wiki/Customizing-Your-PowerShell-Prompt) shows several different styles of prompt functions that you can define in your PowerShell profile.
 
 ***
 
 **Q. How do I make my posh-git prompt span two lines?**
 
-**A.** In version 0.6.1.x and earlier, you will need to define your own prompt function in your PowerShell profile.  For instructions on how to do this, please read the [Using posh-git](https://github.com/dahlbyk/posh-git/blob/master/README.md#using-posh-git) section of the README file.  
+**A.** In version 0.6.1.x and earlier, you will need to define your own prompt function in your PowerShell profile.  For instructions on how to do this, please read the [Customizing your PowerShell Prompt](https://github.com/dahlbyk/posh-git/wiki/Customizing-Your-PowerShell-Prompt) wiki page.  
 
-NOTE: In posh-git version 0.7.0 and higher, you will be able to override two `$GitPromptSettings` to cause your prompt to span two lines.  Put the following two lines in your PowerShell profile **after** the `Import-Module posh-git` command as shown below.  
+NOTE: In posh-git version `0.7.0` and higher, you will be able to override two `$GitPromptSettings` to cause your prompt to span two lines.  Put the following two lines in your PowerShell profile **after** the `Import-Module posh-git` command as shown below.  
 ```powershell
 Import-Module posh-git
 $GitPromptSettings.PromptSuffix = '`nPS$(''>'' * ($nestedPromptLevel + 1)) ' 
