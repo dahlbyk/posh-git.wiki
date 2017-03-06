@@ -15,13 +15,18 @@ An example is below that will probably work on most machines using a standard Ti
 I have placed it at ~\Documents\WindowsPowerShell\Modules\Tig\tig.psm1
 
     function tig() {
+        
+        $arguments=""
+        foreach($element in $args) {
+            $arguments += " $element"
+        }    
+
         if(-Not ($env:PATH.Contains("C:\cygwin64\bin"))) {
             echo 'cygwin not in path, appending environment variable'
             $env:PATH += ";C:\cygwin64\bin\";
         }
-        iex -c 'C:\cygwin64\bin\bash.exe -c "source ~/.bashrc; /usr/local/bin/tig"';    
+        iex -c 'C:\cygwin64\bin\bash.exe -c "source /home/ebrimah/.bashrc; /usr/local/bin/tig $arguments"';
     }
-
 
 # Conclusion
 The above steps will allow you to launch a bash cygwin shell from PowerShell command line using the tig command and use the Tig tool.  Once you quit the tool you will be returned to your PowerShell session.
