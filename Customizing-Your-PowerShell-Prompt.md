@@ -9,7 +9,7 @@ function prompt {
 ```
 When you run `Import-Module posh-git`, posh-git checks to see if the PowerShell default prompt is the current prompt.
 If it is, then posh-git will install a posh-git default prompt that looks like this:
-```
+```powershell
 C:\Users\Keith\GitHub\posh-git [master ≡ +0 ~1 -0 !]>
 ```
 ## Customizing the posh-git default prompt
@@ -19,24 +19,24 @@ By setting this property to the following value:
 $GitPromptSettings.DefaultPromptSuffix = '`n$(''>'' * ($nestedPromptLevel + 1)) '
 ```
 You can make the posh-git default prompt span two lines, thereby providing plenty of room to type commands without wrapping e.g.:
-```
+```powershell
 C:\Users\Keith\GitHub\posh-git [master ≡ +0 ~1 -0 !]
 >
 ```
 You can also customize the default prompt prefix text e.g.:
-```
+```powershell
 $GitPromptSettings.DefaultPromptPrefix = '[$(hostname)] '
 ```
 This will change the prompt to:
-```
+```powershell
 [KEITH1] C:\Users\Keith\GitHub\posh-git [master ≡ +0 ~1 -0 !]>
 ```
 And if you would prefer to have any path under your home directory abbreviated with ~, you can change this setting:
-```
+```powershell
 $GitPromptSettings.DefaultPromptAbbreviateHomeDirectory = $true
 ```
 This will change the prompt to the one shown below:
-```
+```powershell
 ~\GitHub\posh-git [master ≡ +0 ~1 -0 !]>
 ```
 ## Creating your own prompt function
@@ -58,7 +58,7 @@ In Windows 10 and on Linux and macOS, PowerShell can utilize ANSI sequences to c
 For this example, let's assume we're running on PowerShell v4 on Windows 7.
 The `Write-Host` command allows us to output text, the current path in this case, with a different foreground and/or background color.
 `Write-Host` host also outputs a newline by default, so the `> ` prompt will appear on the line below the path e.g.:
-```
+```powershell
 C:\Users
 > _
 ```
@@ -77,7 +77,7 @@ function prompt {
 Import-Module posh-git
 ```
 This results in a PowerShell prompt with both the current path and Git status summary information on a single line:
-```
+```powershell
 C:\Users\Keith\GitHub\posh-git [rkeithhill/more-readme-tweaks +0 ~1 -0 | +0 ~1 -0 !]> _
 ```
 Nice!  But that doesn't leave much room to type a command without the command wrapping to the next line.
@@ -94,7 +94,7 @@ function prompt {
 Import-Module posh-git
 ```
 This gives us the prompt:
-```
+```powershell
  [rkeithhill/more-readme-tweaks +0 ~1 -0 | +0 ~1 -0 !]C:\Users\Keith\GitHub\posh-git
 > _
 ```
@@ -119,7 +119,7 @@ $global:GitPromptSettings.BeforeText = '['
 $global:GitPromptSettings.AfterText  = '] '
 ```
 This gives us the prompt:
-```
+```powershell
 [rkeithhill/more-readme-tweaks +0 ~1 -0 | +0 ~1 -0 !] C:\Users\Keith\GitHub\posh-git
 > _
 ```
@@ -150,7 +150,7 @@ $global:GitPromptSettings.BeforeText = '['
 $global:GitPromptSettings.AfterText  = '] '
 ```
 This gives us a prompt with a shortened current path:
-```
+```powershell
 [rkeithhill/more-readme-tweaks +0 ~1 -0 | +0 ~1 -0 !] ~\GitHub\posh-git
 > _
 ```
@@ -176,7 +176,7 @@ $global:GitPromptSettings.BeforeText = '['
 $global:GitPromptSettings.AfterText  = '] '
 ```
 This gives us a prompt with a current path that is never greater than 40 characters.
-```
+```powershell
 [rkeithhill/more-readme-tweaks +0 ~1 -0 | +0 ~1 -0 !] ...sers\Keith\GitHub\posh-git
 > _
 ```
