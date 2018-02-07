@@ -9,20 +9,20 @@ function prompt {
 ```
 When you run `Import-Module posh-git`, posh-git checks to see if the PowerShell default prompt is the current prompt.
 If it is, then posh-git will install a posh-git default prompt that looks like this:
-```powershell
-C:\Users\Keith\GitHub\posh-git [master ≡ +0 ~1 -0 !]>
-```
+
+![C:\Users\Keith\GitHub\posh-git [master ≡ +0 ~1 -0 !]> ](https://github.com/dahlbyk/posh-git/wiki/images/PromptDefault.png "C:\Users\Keith\GitHub\posh-git [master ≡ +0 ~1 -0 !]> ")
+
 ## Customizing the posh-git default prompt
 You can tweak the posh-git default prompt with the setting `$GitPromptSettings.DefaultPromptSuffix`.
 By setting this property to the following value:
 ```powershell
-$GitPromptSettings.DefaultPromptSuffix = '`n$(''>'' * ($nestedPromptLevel + 1)) '
+$GitPromptSettings.AfterText.Text += "`n"
+$GitPromptSettings.DefaultPromptDebug = "[DBG]: "
 ```
 You can make the posh-git default prompt span two lines, thereby providing plenty of room to type commands without wrapping e.g.:
-```powershell
-C:\Users\Keith\GitHub\posh-git [master ≡ +0 ~1 -0 !]
->
-```
+
+![C:\Users\Keith\GitHub\posh-git [master ≡ +0 ~1 -0 !]&#10;> ](https://github.com/dahlbyk/posh-git/wiki/images/PromptTwoLine.png "C:\Users\Keith\GitHub\posh-git [master ≡ +0 ~1 -0 !]&#10;> ")
+
 You can also customize the default prompt prefix text e.g.:
 ```powershell
 $GitPromptSettings.DefaultPromptPrefix = '[$(hostname)] '
