@@ -16,7 +16,7 @@ And looks like this in v1:
 
 ![C:\Users\Keith\GitHub\posh-git [master ≡]> ](https://github.com/dahlbyk/posh-git/wiki/images/PromptDefault.png "C:\Users\Keith\GitHub\posh-git [master ≡]> ")
 
-## V0.x - Customizing the posh-git prompt
+## v0.x - Customizing the posh-git prompt
 
 You can tweak the posh-git prompt with the settings in `$GitPromptSettings`.  For example, you can make the posh-git default prompt span two lines with the following setting:
 
@@ -36,17 +36,126 @@ $GitPromptSettings.DefaultPromptPrefix = '$(Get-Date -f "MM-dd HH:mm:ss") '
 
 This will change the prompt to:
 
-```powershell
-02-18 21:17:07 C:\Users\Keith\GitHub\posh-git [master ≡ +0 ~1 -0 !]>
+```text
+02-18 21:17:07 C:\Users\Keith\GitHub\posh-git [master ≡]>
 ```
+
 And if you would prefer to have any path under your home directory abbreviated with ~, you can change this setting:
+
 ```powershell
 $GitPromptSettings.DefaultPromptAbbreviateHomeDirectory = $true
 ```
+
 This will change the prompt to the one shown below:
-```powershell
-~\GitHub\posh-git [master ≡ +0 ~1 -0 !]>
+
+```text
+~\GitHub\posh-git [master ≡]>
 ```
+
+## v1.x - Customizing the posh-git prompt
+
+In v1.x, `$GitPromptSettings` has been updated to a strongly typed object consisting primarily of fields which encapsulate text and color.  `$GitPromptSettings` has also been enhanced to support
+more flexibility in customizing the posh-git prompt.
+
+For instance, you can customize the default prompt prefix to display a colored timestamp with these settings:
+
+```text
+$GitPromptSettings.DefaultPromptPrefix.Text = '$(Get-Date -f "MM-dd HH:mm:ss") '
+$GitPromptSettings.DefaultPromptPrefix.ForegroundColor = [ConsoleColor]::Magenta
+```
+
+This will change the prompt to:
+
+![02-18 13:45:19 ~\GitHub\posh-git [master ≡]> ](https://github.com/dahlbyk/posh-git/wiki/images/PromptPrefix.png "02-18 13:45:19 ~\GitHub\posh-git [master ≡]> ")
+
+If you would prefer not to have any path under your home directory abbreviated with `~`, use the following setting:
+
+```text
+$GitPromptSettings.DefaultPromptAbbreviateHomeDirectory = $false
+```
+
+This will change the prompt to:
+
+![C:\Users\Keith\GitHub\posh-git [master ≡]> ](https://github.com/dahlbyk/posh-git/wiki/images/PromptNoAbbrevHome.png "C:\Users\Keith\GitHub\posh-git [master ≡]> ")
+
+If you would like to change the color of the path, you can use the following setting on Windows:
+
+```text
+$GitPromptSettings.DefaultPromptPath.ForegroundColor = 'Orange'
+```
+
+> Note: Setting the ForegroundColor to a color name, other than one of the standard ConsoleColor names, only works on Windows.
+On Windows, posh-git uses the `System.Drawing.ColorTranslator.FromHtml()` method to parse a color name as an HTML color.
+For a complete list of HTML colors, see this [W3Schools page][w3c-colors].
+
+If you are on Linux or macOS and desire an Orange path, you will need to specify the RGB value for Orange e.g.:
+
+```text
+$GitPromptSettings.DefaultPromptPath.ForegroundColor = 0xFFA500
+```
+
+This will change the prompt to:
+
+![~\GitHub\posh-git [master ≡]> ](https://github.com/dahlbyk/posh-git/wiki/images/PromptOrangePath.png "~\GitHub\posh-git [master ≡]> ")
+
+If you would like to make your prompt span two lines, with a newline after the Git status summary, use this setting:
+
+```text
+$GitPromptSettings.DefaultPromptMiddle.Text = '`n'
+```
+
+This will change the prompt to:
+
+![~\GitHub\posh-git [master ≡]&#10;> ](https://github.com/dahlbyk/posh-git/wiki/images/PromptTwoLine.png "~\GitHub\posh-git [master ≡]&#10;> ")
+
+You can swap the order of the path and the Git status summary with the following setting:
+
+```text
+$GitPromptSettings.DefaultPromptWriteStatusFirst = $true
+```
+
+This will change the prompt to:
+
+![[master ≡] ~\GitHub\posh-git> ](https://github.com/dahlbyk/posh-git/wiki/images/PromptStatusFirst.png "[master ≡] ~\GitHub\posh-git> ")
+
+Finally, you can combine these settings to customize the posh-git prompt fairly significantly.
+In the `DefaultPromptSuffix` field below, we are prepending the PowerShell history id number before the prompt char `>` e.g.:
+
+```text
+$GitPromptSettings.DefaultPromptWriteStatusFirst = $true
+$GitPromptSettings.DefaultPromptMiddle.Text = '`n$([DateTime]::now.ToString("MM-dd HH:mm:ss"))'
+$GitPromptSettings.DefaultPromptMiddle.ForegroundColor = 0x808080
+$GitPromptSettings.DefaultPromptSuffix = ' $((Get-History -Count 1).id + 1)$(">" * ($nestedPromptLevel + 1)) '
+```
+
+This will change the prompt to:
+
+![[master ≡] ~\GitHub\posh-git&#10;02-18 14:04:35 38> ](https://github.com/dahlbyk/posh-git/wiki/images/PromptCustom.png "[master ≡] ~\GitHub\posh-git&#10;02-18 14:04:35 38> ")
+
+If you'd like to make any of these changes permanent i.e. available whenever you start PowerShell, put the corresponding
+setting(s) in one of your profile scripts **after** the line that imports posh-git.
+
+For reference, the following layouts show the relative position of the various parts of the posh-git prompt.
+Note that `<>` denotes parts of the prompt that may not appear depending on the status of settings and whether or not
+the current dir is in a Git repository.
+To simplify the layout, `DP` is being used as an abbreviation for `DefaultPrompt` settings.
+
+Default prompt layout:
+
+```text
+{DPPrefix}{DPPath}{PathStatusSeparator}<{BeforeStatus}{Status}{AfterStatus}>{DPMiddle}<{DPDebug}><{DPTimingFormat}>{DPSuffix}
+```
+
+Prompt layout when DefaultPromptWriteStatusFirst is set to $true:
+
+```text
+{DPPrefix}<{BeforeStatus}{Status}{AfterStatus}>{PathStatusSeparator}{DPPath}{DPMiddle}<{DPDebug}><{DPTimingFormat}>{DPSuffix}
+```
+
+This is the complete list of settings that can be configured with `$GitPromptSettings`:
+
+![GitPromptSettings display](https://github.com/dahlbyk/posh-git/wiki/images/GitPromptSettings.png "GitPromptSettings display")
+
 ## Creating your own prompt function
 If such tweaks aren't sufficient for your needs, you can override both the built-in PowerShell prompt and the posh-git prompt functions by defining a function named `prompt` in your PowerShell profile script.  
 This profile script is located at `$Home\Documents\WindowsPowerShell\profile.ps1`.
