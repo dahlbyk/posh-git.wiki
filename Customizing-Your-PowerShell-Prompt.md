@@ -8,28 +8,36 @@ function prompt {
 }
 ```
 When you run `Import-Module posh-git`, posh-git checks to see if the PowerShell default prompt is the current prompt.
-If it is, then posh-git will install a posh-git default prompt that looks like this:
+If it is, then posh-git will install a posh-git default prompt that looks like this in v0.x:
 
-![C:\Users\Keith\GitHub\posh-git [master ≡ +0 ~1 -0 !]> ](https://github.com/dahlbyk/posh-git/wiki/images/PromptDefault.png "C:\Users\Keith\GitHub\posh-git [master ≡ +0 ~1 -0 !]> ")
+![C:\Users\Keith\GitHub\posh-git [master ≡]> ](https://github.com/dahlbyk/posh-git/wiki/images/PromptNoAbbrevHome.png "C:\Users\Keith\GitHub\posh-git [master ≡]> ")
 
-## Customizing the posh-git default prompt
-You can tweak the posh-git default prompt with the setting `$GitPromptSettings.DefaultPromptSuffix`.
-By setting this property to the following value:
+And looks like this in v1:
+
+![C:\Users\Keith\GitHub\posh-git [master ≡]> ](https://github.com/dahlbyk/posh-git/wiki/images/PromptDefault.png "C:\Users\Keith\GitHub\posh-git [master ≡]> ")
+
+## V0.x - Customizing the posh-git prompt
+
+You can tweak the posh-git prompt with the settings in `$GitPromptSettings`.  For example, you can make the posh-git default prompt span two lines with the following setting:
+
 ```powershell
-$GitPromptSettings.AfterText.Text += "`n"
-$GitPromptSettings.DefaultPromptDebug = "[DBG]: "
+$GitPromptSettings.AfterText += "`n"
 ```
-You can make the posh-git default prompt span two lines, thereby providing plenty of room to type commands without wrapping e.g.:
 
-![C:\Users\Keith\GitHub\posh-git [master ≡ +0 ~1 -0 !]&#10;> ](https://github.com/dahlbyk/posh-git/wiki/images/PromptTwoLine.png "C:\Users\Keith\GitHub\posh-git [master ≡ +0 ~1 -0 !]&#10;> ")
+This results in the following prompt that provides plenty of room to type commands without wrapping e.g.:
+
+![C:\Users\Keith\GitHub\posh-git [master ≡]&#10;> ](https://github.com/dahlbyk/posh-git/wiki/images/PromptTwoLine.png "C:\Users\Keith\GitHub\posh-git [master ≡]&#10;> ")
 
 You can also customize the default prompt prefix text e.g.:
+
 ```powershell
-$GitPromptSettings.DefaultPromptPrefix = '[$(hostname)] '
+$GitPromptSettings.DefaultPromptPrefix = '$(Get-Date -f "MM-dd HH:mm:ss") '
 ```
+
 This will change the prompt to:
+
 ```powershell
-[KEITH1] C:\Users\Keith\GitHub\posh-git [master ≡ +0 ~1 -0 !]>
+02-18 21:17:07 C:\Users\Keith\GitHub\posh-git [master ≡ +0 ~1 -0 !]>
 ```
 And if you would prefer to have any path under your home directory abbreviated with ~, you can change this setting:
 ```powershell
