@@ -206,7 +206,7 @@ Second, your prompt function should always return a string with at least a singl
 
 On Windows 10, Linux and macOS, PowerShell can utilize ANSI sequences to color parts of the prompt string.
 But for the example prompt function above, let's assume we're running on Windows 7.
-We're using `Write-Host` to display the path in Cyan. `Write-Host` host also outputs a newline by default, so the `>` prompt will appear on the line below. The resulting prompt, after starting a new PowerShell console, is shown below:
+We're using `Write-Host` to display the path in Cyan. `Write-Host` also outputs a newline by default, so the `>` prompt will appear on the line below. The resulting prompt, after starting a new PowerShell console, is shown below:
 
 ```text
 C:\Users
