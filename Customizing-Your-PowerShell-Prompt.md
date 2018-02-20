@@ -179,9 +179,9 @@ you can use posh-git's `Write-Prompt` command as shown below:
 # my profile.ps1
 function prompt {
     # Your non-prompt logic here
-    $prompt = Write-Prompt "Text before posh-git prompt " -ForegroundColor ([ConsoleColor]::Green)
+    $prompt = Write-Prompt "Text before posh-git prompt " -ForegroundColor Green
     $prompt += & $GitPromptScriptBlock
-    $prompt += Write-Prompt "Text after posh-git prompt " -ForegroundColor ([ConsoleColor]::Magenta)
+    $prompt += Write-Prompt "Text after posh-git prompt " -ForegroundColor Magenta
     if ($prompt) { $prompt }
 }
 ```
