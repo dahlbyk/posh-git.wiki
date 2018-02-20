@@ -182,7 +182,7 @@ function prompt {
     $prompt = Write-Prompt "Text before posh-git prompt " -ForegroundColor Green
     $prompt += & $GitPromptScriptBlock
     $prompt += Write-Prompt "Text after posh-git prompt " -ForegroundColor Magenta
-    if ($prompt) { $prompt }
+    if ($prompt) {$prompt} else {" "}
 }
 ```
 
