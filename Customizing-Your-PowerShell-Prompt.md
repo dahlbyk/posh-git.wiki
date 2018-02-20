@@ -295,7 +295,7 @@ the prompt string make sure it is not empty.  If it is then output a single spac
 being output e.g. `if ($prompt) {$prompt} else {" "}`
 
 So far these prompts aren't really much different than what you get with posh-git's prompt function.
-This next prompt function demonstrates how to use various posh-git "write" commands to reverses the order of the status and branch name.
+This next prompt function demonstrates how to use various posh-git "write" commands to reverse the order of the Git status and branch name display.
 
 ```powershell
 function prompt {
