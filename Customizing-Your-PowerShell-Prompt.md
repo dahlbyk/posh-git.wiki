@@ -292,7 +292,7 @@ C:\Users\Keith\GitHub\posh-git [master ≡]>
 
 > NOTE: If you are relying entirely on posh-git commands to build up the prompt string, then before outputting
 the prompt string make sure it is not empty.  If it is then output a single space to prevent `PS>` from
-being output e.g. `if ($prompt) {$prompt} else {""}`
+being output e.g. `if ($prompt) {$prompt} else {" "}`
 
 So far these prompts aren't really much different than what you get with posh-git's prompt function.
 This next prompt function demonstrates how to use various posh-git "write" commands to reverses the order of the status and branch name.
