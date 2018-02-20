@@ -280,8 +280,6 @@ function prompt {
     $LASTEXITCODE = $origLastExitCode
     $prompt
 }
-
-Import-Module posh-git
 ```
 
 This results in a PowerShell prompt with both the current path and Git status summary information on a single line:
