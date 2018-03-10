@@ -232,8 +232,8 @@ C:\Users\Keith
 ```
 
 Notice the extra `PS>`. PowerShell expects the prompt function to return a string which PowerShell will output.
-If there isn't a non-empty string returned by the prompt function, PowerShell assumes there was a problem with your
-prompt function and will output `PS>` as a minimal prompt.
+If there is no output from the prompt function or the output is an empty string, PowerShell apparently assumes  
+your prompt function did not fulfill its obligation and outputs `PS>` as a minimal prompt.
 So while using `Write-Host` allows you to write colored text in versions of Windows that don't support ANSI escape sequeces, you still need to return at least a single space to suppress `PS>` from being output as part of the prompt.
 
 Let's look at several ways to integrate posh-git's Git status summary information into your prompt.
