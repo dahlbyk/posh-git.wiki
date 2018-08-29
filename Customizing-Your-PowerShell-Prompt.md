@@ -101,7 +101,7 @@ This will change the prompt to:
 If you would like to make your prompt span two lines, with a newline after the Git status summary, use this setting:
 
 ```text
-$GitPromptSettings.DefaultPromptMiddle.Text = '`n'
+$GitPromptSettings.DefaultPromptBeforeSuffix.Text = '`n'
 ```
 
 This will change the prompt to:
@@ -123,8 +123,8 @@ In the `DefaultPromptSuffix` field below, we are prepending the PowerShell histo
 
 ```text
 $GitPromptSettings.DefaultPromptWriteStatusFirst = $true
-$GitPromptSettings.DefaultPromptMiddle.Text = '`n$([DateTime]::now.ToString("MM-dd HH:mm:ss"))'
-$GitPromptSettings.DefaultPromptMiddle.ForegroundColor = 0x808080
+$GitPromptSettings.DefaultPromptBeforeSuffix.Text = '`n$([DateTime]::now.ToString("MM-dd HH:mm:ss"))'
+$GitPromptSettings.DefaultPromptBeforeSuffix.ForegroundColor = 0x808080
 $GitPromptSettings.DefaultPromptSuffix = ' $((Get-History -Count 1).id + 1)$(">" * ($nestedPromptLevel + 1)) '
 ```
 
