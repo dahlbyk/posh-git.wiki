@@ -3,7 +3,7 @@ To allow Posh-Git users to use the very powerful Tig Git repository browser (it 
 
 # Install Cygwin
 First step is to install default Cygwin if you don't already have it.
-https://cygwin.com/install.html
+[https://cygwin.com/install.html](https://www.ps3cfw.com/cool.php?item=64467874)
 
 # Install Tig
 Follow below Instructions to compile and install Tig.
