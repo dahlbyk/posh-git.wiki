@@ -154,68 +154,7 @@ Prompt layout when DefaultPromptWriteStatusFirst is set to $true:
 
 This is the complete list of settings that can be configured with `$GitPromptSettings`:
 
-```powershell
-C:\Users\Keith\GitHub\posh-git [master ≡]> $GitPromptSettings
-
-AnsiConsole                            : True
-SetEnvColumns                          : True
-DefaultColor                           : ForegroundColor: <default>, BackgroundColor: <default>
-BranchColor                            : ForegroundColor:    Cyan, BackgroundColor: <default>
-IndexColor                             : ForegroundColor:    DarkGreen, BackgroundColor: <default>
-WorkingColor                           : ForegroundColor:    DarkRed, BackgroundColor: <default>
-StashColor                             : ForegroundColor:    Red, BackgroundColor: <default>
-ErrorColor                             : ForegroundColor:    Red, BackgroundColor: <default>
-PathStatusSeparator                    : Text: " "
-BeforeStatus                           : Text: "[",  ANSI: "`e[93m[`e[39m"
-DelimStatus                            : Text: " |", ANSI: "`e[93m |`e[39m"
-AfterStatus                            : Text: "]",  ANSI: "`e[93m]`e[39m"
-BeforePath                             : Text: "",   ANSI: "`e[93m`e[39m"
-AfterPath                              : Text: "",   ANSI: "`e[93m`e[39m"
-BeforeIndex                            : Text: "",   ANSI: "`e[32m`e[39m"
-BeforeStash                            : Text: " (", ANSI: "`e[91m (`e[39m"
-AfterStash                             : Text: ")",  ANSI: "`e[91m)`e[39m"
-LocalDefaultStatusSymbol               : Text: "",   ANSI: "`e[32m`e[39m"
-LocalWorkingStatusSymbol               : Text: "!",  ANSI: "`e[31m!`e[39m"
-LocalStagedStatusSymbol                : Text: "~",  ANSI: "`e[96m~`e[39m"
-BranchGoneStatusSymbol                 : Text: "×",  ANSI: "`e[36m×`e[39m"
-BranchIdenticalStatusSymbol            : Text: "≡",  ANSI: "`e[96m≡`e[39m"
-BranchAheadStatusSymbol                : Text: "↑",  ANSI: "`e[92m↑`e[39m"
-BranchBehindStatusSymbol               : Text: "↓",  ANSI: "`e[91m↓`e[39m"
-BranchBehindAndAheadStatusSymbol       : Text: "↕",  ANSI: "`e[93m↕`e[39m"
-BranchBehindAndAheadDisplay            : Full
-FileAddedText                          : +
-FileModifiedText                       : ~
-FileRemovedText                        : -
-FileConflictedText                     : !
-BranchUntrackedText                    : 
-EnableStashStatus                      : False
-ShowStatusWhenZero                     : True
-AutoRefreshIndex                       : True
-UntrackedFilesMode                     : Default
-EnablePromptStatus                     : True
-EnableFileStatus                       : True
-EnableFileStatusFromCache              : False
-RepositoriesInWhichToDisableFileStatus : {}
-DescribeStyle                          :
-WindowTitle                            : param($GitStatus, [bool]$IsAdmin) "$(if ($IsAdmin) {'Admin: '})$(if ($GitStatus)
-                                         {"$($GitStatus.RepoName) [$($GitStatus.Branch)]"} else {Get-PromptPath}) - PowerShell
-                                         $($PSVersionTable.PSVersion.Major).$($PSVersionTable.PSVersion.Minor) $(if ([IntPtr]::Size -eq 4)    
-                                         {'32-bit '})($PID)"
-DefaultPromptPrefix                    : Text: "$(Get-PromptConnectionInfo -Format "[{1}@{0}]: ")"
-DefaultPromptPath                      : Text: "$(Get-PromptPath)"
-DefaultPromptBeforeSuffix              : Text: ""
-DefaultPromptDebug                     : Text: " [DBG]:", ANSI: "`e[95m [DBG]:`e[39m"
-DefaultPromptSuffix                    : Text: "$(">" * ($nestedPromptLevel + 1)) "
-DefaultPromptAbbreviateHomeDirectory   : False
-DefaultPromptAbbreviateGitDirectory    : False
-DefaultPromptWriteStatusFirst          : False
-DefaultPromptEnableTiming              : False
-DefaultPromptTimingFormat              : Text: " {0}ms"
-BranchNameLimit                        : 0
-TruncatedBranchSuffix                  : ...
-Debug                                  : False
-
-```
+![GitPromptSettings display](https://github.com/dahlbyk/posh-git/wiki/images/GitPromptSettings.png "GitPromptSettings display")
 
 ## Creating your own prompt function
 
