@@ -1,3 +1,4 @@
+```shell
     PS .\> Get-Command -Module posh-git
 
 CommandType     Name                                               Version    Source
@@ -24,3 +25,4 @@ Function        Write-GitWorkingDirStatus                          1.1.0      po
 Function        Write-GitWorkingDirStatusSummary                   1.1.0      posh-git
 Function        Write-Prompt                                       1.1.0      posh-git
 Function        Write-VcsStatus                                    1.1.0      posh-git
+```
